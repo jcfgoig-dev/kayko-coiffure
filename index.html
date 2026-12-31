@@ -4,98 +4,89 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kayko Coiffure | Salon de Coiffure & Barber Shop à Belfaux</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --gold: #d4af37;
-      --gold-light: #f3d06b;
-      --dark: #111111;
-      --dark-card: #1c1c1c;
-      --light: #f9f8f6;
-      --text-main: #222222;
-      --text-muted: #666666;
+      --gold-hover: #e5c158;
+      --dark: #121212;
+      --dark-surface: #1e1e1e;
+      --light: #faf9f6;
+      --text: #222222;
+      --muted: #5c5c5c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--text-main); line-height: 1.6; }
-    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--light); color: var(--text); line-height: 1.6; }
+    h1, h2, h3, .serif { font-family: Georgia, 'Times New Roman', serif; }
     a { text-decoration: none; }
 
-    /* Navbar */
-    header { background: rgba(17, 17, 17, 0.96); backdrop-filter: blur(8px); color: #fff; padding: 16px 24px; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #2a2a2a; }
-    .nav-wrap { max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 22px; font-weight: 800; color: var(--gold); letter-spacing: 1.5px; }
-    .logo-sub { font-family: 'Inter', sans-serif; font-size: 11px; color: #a3a3a3; text-transform: uppercase; letter-spacing: 2px; display: block; }
-    .nav-menu { display: flex; gap: 28px; }
-    .nav-menu a { color: #e5e5e5; font-size: 14px; font-weight: 500; transition: 0.2s; }
+    /* Navegação */
+    header { background: var(--dark); color: #fff; padding: 16px 24px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #2c2c2c; }
+    .nav-wrap { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: 1.5px; }
+    .logo-sub { font-family: system-ui, sans-serif; font-size: 11px; color: #a3a3a3; text-transform: uppercase; letter-spacing: 2px; display: block; }
+    .nav-menu { display: flex; gap: 26px; }
+    .nav-menu a { color: #e5e5e5; font-size: 14px; font-weight: 500; transition: color 0.2s; }
     .nav-menu a:hover { color: var(--gold); }
-    .btn-primary { background: linear-gradient(135deg, var(--gold) 0%, #b89225 100%); color: #111; font-weight: 700; padding: 12px 22px; border-radius: 6px; font-size: 14px; display: inline-block; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45); }
+    .btn-gold { background: var(--gold); color: #111; font-weight: 700; padding: 11px 20px; border-radius: 6px; font-size: 14px; display: inline-block; transition: 0.2s; }
+    .btn-gold:hover { background: var(--gold-hover); transform: translateY(-1px); }
 
-    /* Hero com Imagem */
-    .hero {
-      background: linear-gradient(rgba(12, 12, 12, 0.76), rgba(12, 12, 12, 0.86)),
-                  url('https://unsplash.com') center/cover no-repeat;
-      color: #fff;
-      text-align: center;
-      padding: 120px 20px;
-    }
-    .google-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(212, 175, 55, 0.5); padding: 8px 18px; border-radius: 50px; font-size: 13px; color: var(--gold-light); margin-bottom: 24px; }
-    .hero h1 { font-size: 50px; max-width: 820px; margin: 0 auto 20px; line-height: 1.15; }
-    .hero h1 span { color: var(--gold); }
-    .hero p { font-size: 18px; color: #d4d4d4; max-width: 620px; margin: 0 auto 36px; }
-    .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-    .btn-outline { border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: 600; transition: 0.2s; }
+    /* Hero */
+    .hero { background: radial-gradient(circle at top right, #2a2416 0%, #121212 65%); color: #fff; text-align: center; padding: 100px 20px; border-bottom: 2px solid var(--gold); }
+    .badge { display: inline-block; background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold); padding: 6px 16px; border-radius: 50px; font-size: 13px; font-weight: 600; margin-bottom: 22px; }
+    .hero h1 { font-size: 46px; max-width: 780px; margin: 0 auto 20px; line-height: 1.15; font-weight: 700; }
+    .hero h1 span { color: var(--gold); font-style: italic; }
+    .hero p { font-size: 18px; color: #cccccc; max-width: 600px; margin: 0 auto 34px; }
+    .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-outline { border: 1px solid #555; color: #fff; padding: 11px 22px; border-radius: 6px; font-size: 14px; font-weight: 600; transition: 0.2s; }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* Secções */
-    .container { max-width: 1140px; margin: 0 auto; padding: 85px 20px; }
-    .sec-head { text-align: center; margin-bottom: 55px; }
-    .sec-tag { color: #b89225; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 8px; }
-    .sec-head h2 { font-size: 36px; color: var(--dark); margin-bottom: 12px; }
-    .sec-head p { color: var(--text-muted); max-width: 580px; margin: 0 auto; }
+    /* Layout Secções */
+    .container { max-width: 1100px; margin: 0 auto; padding: 75px 20px; }
+    .sec-head { text-align: center; margin-bottom: 48px; }
+    .sec-tag { color: #9e7e1b; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 6px; }
+    .sec-head h2 { font-size: 34px; color: var(--dark); margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); max-width: 560px; margin: 0 auto; }
 
-    /* Cards de Serviços com Imagem */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px; }
-    .service-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid #eceae4; transition: transform 0.25s; }
-    .service-card:hover { transform: translateY(-5px); }
-    .service-img { width: 100%; height: 220px; object-fit: cover; }
-    .service-body { padding: 26px; }
-    .service-body h3 { font-size: 22px; margin-bottom: 10px; color: var(--dark); }
-    .service-body p { font-size: 14px; color: var(--text-muted); }
+    /* Serviços */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .card { background: #fff; padding: 32px; border-radius: 10px; border: 1px solid #e6e3dc; box-shadow: 0 6px 20px rgba(0,0,0,0.04); transition: transform 0.2s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .card-icon { width: 44px; height: 44px; background: #121212; color: var(--gold); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 18px; }
+    .card h3 { font-size: 22px; margin-bottom: 10px; color: var(--dark); }
+    .card p { font-size: 15px; color: var(--muted); }
 
-    /* Tabela de Preços */
-    .pricing-bg { background: #fff; border-top: 1px solid #eceae4; border-bottom: 1px solid #eceae4; }
+    /* Preços */
+    .pricing-wrap { background: #fff; border-top: 1px solid #e6e3dc; border-bottom: 1px solid #e6e3dc; }
     .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
-    .price-box h3 { font-size: 22px; border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 20px; }
-    .price-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #e5e5e5; font-size: 15px; }
-    .price-val { font-weight: 700; color: var(--dark); }
+    .price-col h3 { font-size: 22px; border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 18px; }
+    .price-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #e0ddd5; font-size: 15px; }
+    .price-tag { font-weight: 700; color: var(--dark); }
 
     /* Avaliações */
-    .reviews-sec { background: var(--dark); color: #fff; }
-    .reviews-sec .sec-head h2 { color: #fff; }
-    .reviews-sec .sec-head p { color: #a3a3a3; }
-    .rev-card { background: var(--dark-card); padding: 30px; border-radius: 12px; border: 1px solid #2e2e2e; }
-    .stars { color: var(--gold); letter-spacing: 2px; margin-bottom: 14px; font-size: 16px; }
-    .rev-text { font-size: 15px; color: #e5e5e5; font-style: italic; margin-bottom: 16px; }
+    .reviews-wrap { background: var(--dark); color: #fff; }
+    .reviews-wrap .sec-head h2 { color: #fff; }
+    .reviews-wrap .sec-head p { color: #a3a3a3; }
+    .rev-box { background: var(--dark-surface); padding: 28px; border-radius: 10px; border: 1px solid #2e2e2e; }
+    .stars { color: var(--gold); letter-spacing: 2px; margin-bottom: 12px; font-size: 16px; }
+    .rev-box p { font-size: 15px; color: #e0e0e0; font-style: italic; margin-bottom: 14px; }
     .rev-author { font-size: 12px; color: #888; font-weight: 600; text-transform: uppercase; }
 
-    /* Contacto e Mapa */
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: stretch; }
-    .info-panel { background: #fff; padding: 36px; border-radius: 12px; border: 1px solid #eceae4; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-    .info-item { margin-bottom: 18px; font-size: 15px; }
-    .info-item strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #b89225; margin-bottom: 4px; }
-    .map-frame { width: 100%; height: 100%; min-height: 350px; border: 0; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    /* Contacto */
+    .contact-card { background: #fff; border-radius: 12px; border: 1px solid #e6e3dc; padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; align-items: center; box-shadow: 0 8px 25px rgba(0,0,0,0.04); }
+    .info-row { margin-bottom: 16px; font-size: 15px; }
+    .info-row strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #9e7e1b; margin-bottom: 3px; }
+    .cta-panel { background: #f4f2ed; padding: 30px; border-radius: 10px; text-align: center; border: 1px solid #e6e3dc; }
+    .cta-panel h3 { font-size: 22px; margin-bottom: 10px; }
+    .cta-panel p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .cta-panel a { display: block; width: 100%; margin-bottom: 10px; text-align: center; }
 
-    /* Footer */
-    footer { background: #0a0a0a; color: #737373; text-align: center; padding: 32px 20px; font-size: 13px; border-top: 1px solid #1f1f1f; }
+    footer { background: #0a0a0a; color: #777; text-align: center; padding: 28px 20px; font-size: 13px; border-top: 1px solid #1f1f1f; }
 
-    @media (max-width: 768px) {
+    @media (max-width: 720px) {
       .nav-menu { display: none; }
-      .hero h1 { font-size: 34px; }
-      .hero { padding: 85px 20px; }
+      .hero h1 { font-size: 32px; }
+      .hero { padding: 75px 20px; }
     }
   </style>
 </head>
@@ -113,17 +104,17 @@
         <a href="#avis">Avis Clients</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="tel:+41264760033" class="btn-primary">026 476 00 33</a>
+      <a href="tel:+41264760033" class="btn-gold">026 476 00 33</a>
     </div>
   </header>
 
   <section class="hero">
-    <div class="google-pill">★★★★★ 4.8/5 sur Google (61 avis) • Depuis 2005 à Belfaux</div>
+    <div class="badge">★★★★★ 4.8/5 sur Google (61 avis) • Depuis 2005 à Belfaux</div>
     <h1>L'élégance de la coiffure et du <span>barbier à Belfaux</span></h1>
     <p>Coupes dames, hommes et enfants, colorations sur mesure, balayages et taille de barbe traditionnelle à deux pas de Lossy.</p>
     <div class="hero-btns">
-      <a href="tel:+41264760033" class="btn-primary">Prendre rendez-vous : 026 476 00 33</a>
-      <a href="#contact" class="btn-outline">Horaires & Localisation</a>
+      <a href="tel:+41264760033" class="btn-gold">Prendre rendez-vous : 026 476 00 33</a>
+      <a href="#contact" class="btn-outline">Horaires & Adresse</a>
     </div>
   </section>
 
@@ -134,31 +125,25 @@
       <p>Plus de 20 ans d'expérience au service de votre style dans le canton de Fribourg.</p>
     </div>
     <div class="grid-3">
-      <div class="service-card">
-        <img src="https://unsplash.com" alt="Coiffure Femme" class="service-img">
-        <div class="service-body">
-          <h3>Coiffure Dame</h3>
-          <p>Coupe personnalisée, brushing, coloration, mèches, balayage lumineux et soins profonds adaptés à la nature de vos cheveux.</p>
-        </div>
+      <div class="card">
+        <div class="card-icon">✂</div>
+        <h3>Coiffure Dame</h3>
+        <p>Coupe personnalisée, brushing, coloration, mèches, balayage lumineux et soins profonds adaptés à la nature de vos cheveux.</p>
       </div>
-      <div class="service-card">
-        <img src="https://unsplash.com" alt="Coiffure Homme" class="service-img">
-        <div class="service-body">
-          <h3>Coupe Homme & Enfant</h3>
-          <p>Coupes classiques aux ciseaux ou dégradés modernes à la tondeuse, coiffures enfants dans une ambiance détendue et accueillante.</p>
-        </div>
+      <div class="card">
+        <div class="card-icon">✦</div>
+        <h3>Coupe Homme & Enfant</h3>
+        <p>Coupes classiques aux ciseaux ou dégradés modernes à la tondeuse, coiffures enfants dans une ambiance détendue et accueillante.</p>
       </div>
-      <div class="service-card">
-        <img src="https://unsplash.com" alt="Barber Shop" class="service-img">
-        <div class="service-body">
-          <h3>Espace Barber Shop</h3>
-          <p>Taille et sculpture de la barbe, contours nets au rasoir et soins hydratants pour un résultat impeccable.</p>
-        </div>
+      <div class="card">
+        <div class="card-icon">❖</div>
+        <h3>Espace Barber Shop</h3>
+        <p>Taille et sculpture de la barbe, contours nets au rasoir et soins hydratants pour un résultat impeccable.</p>
       </div>
     </div>
   </section>
 
-  <section id="tarifs" class="pricing-bg">
+  <section id="tarifs" class="pricing-wrap">
     <div class="container">
       <div class="sec-head">
         <span class="sec-tag">Transparence</span>
@@ -166,11 +151,28 @@
         <p>Des prestations soignées adaptées à chaque besoin (devis précis sur place).</p>
       </div>
       <div class="price-grid">
-        <div class="price-box">
+        <div class="price-col">
           <h3>Homme & Barbier</h3>
-          <div class="price-row"><span>Coupe Homme (shampooing inclus)</span><span class="price-val">dès CHF 35.–</span></div>
-          <div class="price-row"><span>Coupe Enfant / Étudiant</span><span class="price-val">dès CHF 25.–</span></div>
-          <div class="price-row"><span>Taille de Barbe & Contours</span><span class="price-val">dès CHF 20.–</span></div>
-          <div class="price-row"><span>Forfait Coupe + Barbe</span><span class="price-val">dès CHF 50.–</span></div>
+          <div class="price-item"><span>Coupe Homme (shampooing inclus)</span><span class="price-tag">dès CHF 35.–</span></div>
+          <div class="price-item"><span>Coupe Enfant / Étudiant</span><span class="price-tag">dès CHF 25.–</span></div>
+          <div class="price-item"><span>Taille de Barbe & Contours</span><span class="price-tag">dès CHF 20.–</span></div>
+          <div class="price-item"><span>Forfait Coupe + Barbe</span><span class="price-tag">dès CHF 50.–</span></div>
+        </div>
+        <div class="price-col">
+          <h3>Coiffure Dame</h3>
+          <div class="price-item"><span>Shampooing, Coupe & Brushing</span><span class="price-tag">dès CHF 65.–</span></div>
+          <div class="price-item"><span>Brushing</span><span class="price-tag">dès CHF 38.–</span></div>
+          <div class="price-item"><span>Coloration & Coiffage</span><span class="price-tag">dès CHF 85.–</span></div>
+          <div class="price-item"><span>Mèches / Balayage</span><span class="price-tag">sur devis</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-
+  <section id="avis" class="reviews-wrap">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Réputation</span>
+        <h2>Ce que disent nos clients</h2>
+        <p>Note moyenne de 4.8/5 basée sur 61 avis vérifiés sur Google.</p>
+      </div>
