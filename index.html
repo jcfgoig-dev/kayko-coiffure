@@ -1,119 +1,136 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kayko Coiffure | Salon de Coiffure & Barber Shop à Belfaux (FR)</title>
-  <script src="https://tailwindcss.com"></script>
+  <title>Kayko Coiffure | Salon de Coiffure & Barber Shop à Belfaux</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #fafaf9; color: #292524; line-height: 1.6; }
+    a { text-decoration: none; }
+    header { background: #1c1917; color: #fff; padding: 18px 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    .nav-container { max-width: 1050px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 20px; font-weight: 800; color: #fbbf24; letter-spacing: 1px; }
+    .sub-brand { font-size: 12px; color: #a8a29e; display: block; }
+    .nav-links a { color: #e7e5e4; margin: 0 14px; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: #fbbf24; }
+    .btn-gold { background: #f59e0b; color: #0c0a09; font-weight: 700; padding: 10px 18px; border-radius: 8px; font-size: 14px; display: inline-block; transition: 0.2s; }
+    .btn-gold:hover { background: #fbbf24; }
+    .hero { background: linear-gradient(135deg, #1c1917 0%, #292524 100%); color: #fff; text-align: center; padding: 80px 20px; }
+    .badge { display: inline-block; background: #292524; border: 1px solid #44403c; color: #fbbf24; padding: 6px 16px; border-radius: 50px; font-size: 13px; font-weight: 600; margin-bottom: 24px; }
+    .hero h1 { font-size: 42px; font-weight: 800; max-width: 750px; margin: 0 auto 20px; line-height: 1.2; }
+    .hero h1 span { color: #fbbf24; }
+    .hero p { color: #d6d3d1; font-size: 18px; max-width: 600px; margin: 0 auto 32px; }
+    .hero-buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-large { padding: 15px 28px; font-size: 16px; border-radius: 10px; }
+    .btn-dark { background: #292524; color: #fff; border: 1px solid #57534e; font-weight: 600; padding: 15px 28px; border-radius: 10px; font-size: 16px; display: inline-block; }
+    .section { max-width: 1050px; margin: 0 auto; padding: 70px 20px; }
+    .section-title { text-align: center; margin-bottom: 45px; }
+    .section-title h2 { font-size: 32px; font-weight: 800; color: #1c1917; margin-bottom: 8px; }
+    .section-title p { color: #57534e; font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .card { background: #fff; padding: 28px; border-radius: 16px; border: 1px solid #e7e5e4; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .card h3 { font-size: 20px; margin-bottom: 10px; color: #1c1917; }
+    .card p { font-size: 15px; color: #57534e; }
+    .reviews-bg { background: #1c1917; color: #fff; padding: 70px 20px; }
+    .reviews-bg .section-title h2 { color: #fff; }
+    .reviews-bg .section-title p { color: #a8a29e; }
+    .review-card { background: #292524; padding: 24px; border-radius: 16px; border: 1px solid #44403c; }
+    .stars { color: #fbbf24; font-size: 18px; margin-bottom: 10px; }
+    .review-card p { font-style: italic; color: #e7e5e4; font-size: 15px; }
+    .contact-box { background: #fff; border-radius: 20px; border: 1px solid #e7e5e4; padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .contact-info p { margin-bottom: 12px; font-size: 15px; }
+    .action-box { background: #f5f5f4; padding: 28px; border-radius: 16px; text-align: center; }
+    .action-box a { display: block; width: 100%; margin-bottom: 12px; text-align: center; }
+    footer { background: #0c0a09; color: #78716c; text-align: center; padding: 24px; font-size: 13px; }
+    @media (max-width: 650px) { .nav-links { display: none; } .hero h1 { font-size: 30px; } }
+  </style>
 </head>
-<body class="bg-stone-50 text-stone-800 font-sans antialiased">
+<body>
 
-  <!-- Cabeçalho -->
-  <header class="bg-stone-900 text-white sticky top-0 z-50 shadow-md">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+  <header>
+    <div class="nav-container">
       <div>
-        <span class="text-xl font-bold tracking-wider text-amber-400">KAYKO COIFFURE</span>
-        <span class="block text-xs text-stone-400">Coiffure & Barber Shop • Belfaux</span>
+        <span class="brand">KAYKO COIFFURE</span>
+        <span class="sub-brand">Coiffure & Barber Shop • Belfaux</span>
       </div>
-      <div class="hidden md:flex space-x-6 text-sm font-medium">
-        <a href="#services" class="hover:text-amber-400 transition">Prestations</a>
-        <a href="#avis" class="hover:text-amber-400 transition">Avis Clients</a>
-        <a href="#contact" class="hover:text-amber-400 transition">Horaires & Accès</a>
+      <div class="nav-links">
+        <a href="#services">Prestations</a>
+        <a href="#avis">Avis Clients</a>
+        <a href="#contact">Horaires & Accès</a>
       </div>
-      <a href="tel:+41264760033" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm px-4 py-2 rounded-lg transition">
-        026 476 00 33
-      </a>
+      <a href="tel:+41264760033" class="btn-gold">026 476 00 33</a>
     </div>
   </header>
 
-  <!-- Secção Principal -->
-  <section class="bg-stone-900 text-white py-20 px-4 border-b border-stone-800">
-    <div class="max-w-3xl mx-auto text-center">
-      <div class="inline-flex items-center bg-stone-800 border border-stone-700 rounded-full px-4 py-1 text-xs font-medium text-amber-400 mb-6">
-        ★★★★★ 4.8/5 sur Google (61 avis) • Depuis 2005 à Belfaux
+  <section class="hero">
+    <div class="badge">★★★★★ 4.8/5 sur Google (61 avis) • Depuis 2005 à Belfaux</div>
+    <h1>Votre salon de coiffure et barbier à <span>Belfaux</span></h1>
+    <p>Coupes femmes, hommes et enfants, colorations, balayages, soins capillaires et taille de barbe à deux pas de Lossy.</p>
+    <div class="hero-buttons">
+      <a href="tel:+41264760033" class="btn-gold btn-large">Prendre rendez-vous : 026 476 00 33</a>
+      <a href="#contact" class="btn-dark">Horaires & Adresse</a>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="section-title">
+      <h2>Nos Prestations</h2>
+      <p>Un savoir-faire reconnu depuis plus de 20 ans dans la région</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Coiffure Femme</h3>
+        <p>Coupe, brushing, coloration, mèches, balayage et soins personnalisés adaptés à votre style.</p>
       </div>
-      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
-        Votre salon de coiffure et barbier à <span class="text-amber-400">Belfaux</span>
-      </h1>
-      <p class="text-lg text-stone-300 mb-8 max-w-xl mx-auto">
-        Coupes femmes, hommes et enfants, colorations, balayages, soins capillaires et taille de barbe à deux pas de Lossy.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="tel:+41264760033" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-8 py-4 rounded-xl text-base shadow-lg transition">
-          Prendre rendez-vous : 026 476 00 33
-        </a>
-        <a href="#contact" class="bg-stone-800 hover:bg-stone-700 text-white font-semibold px-8 py-4 rounded-xl text-base border border-slate-700 transition">
-          Horaires & Adresse
-        </a>
+      <div class="card">
+        <h3>Coiffure Homme & Enfant</h3>
+        <p>Coupes classiques ou modernes, dégradés soignés et coiffures enfants dans une ambiance conviviale.</p>
+      </div>
+      <div class="card">
+        <h3>Barber Shop</h3>
+        <p>Taille et entretien de la barbe, contours précis et soins dédiés depuis 2018.</p>
       </div>
     </div>
   </section>
 
-  <!-- Serviços -->
-  <section id="services" class="py-16 px-4 max-w-5xl mx-auto">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl font-bold text-stone-900">Nos Prestations</h2>
-      <p class="text-stone-600 mt-2">Un savoir-faire reconnu depuis plus de 20 ans dans la région</p>
-    </div>
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
-        <h3 class="text-xl font-bold mb-2 text-stone-900">Coiffure Femme</h3>
-        <p class="text-stone-600 text-sm">Coupe, brushing, coloration, mèches, balayage et soins personnalisés adaptés à votre style.</p>
+  <section id="avis" class="reviews-bg">
+    <div style="max-width: 1050px; margin: 0 auto;">
+      <div class="section-title">
+        <h2>Ce que disent nos clients</h2>
+        <p>4.8/5 étoiles sur Google (61 avis clients)</p>
       </div>
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
-        <h3 class="text-xl font-bold mb-2 text-stone-900">Coiffure Homme & Enfant</h3>
-        <p class="text-stone-600 text-sm">Coupes classiques ou modernes, dégradés soignés et coiffures enfants dans une ambiance conviviale.</p>
-      </div>
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
-        <h3 class="text-xl font-bold mb-2 text-stone-900">Barber Shop</h3>
-        <p class="text-stone-600 text-sm">Taille et entretien de la barbe, contours précis et soins dédiés depuis 2018.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Avaliações -->
-  <section id="avis" class="bg-stone-900 text-white py-16 px-4">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-3xl font-bold mb-3">Ce que disent nos clients</h2>
-      <p class="text-stone-400 mb-10">4.8/5 étoiles sur Google (61 avis clients)</p>
-      <div class="grid md:grid-cols-2 gap-6 text-left">
-        <div class="bg-stone-800 p-6 rounded-2xl border border-stone-700">
-          <div class="text-amber-400 mb-2">★★★★★</div>
-          <p class="text-sm text-stone-300 italic">"Toujours un accueil chaleureux et des coupes impeccables. Un salon de confiance à Belfaux."</p>
+      <div class="grid-3">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Toujours un accueil chaleureux et des coupes impeccables. Un salon de confiance à Belfaux."</p>
         </div>
-        <div class="bg-stone-800 p-6 rounded-2xl border border-stone-700">
-          <div class="text-amber-400 mb-2">★★★★★</div>
-          <p class="text-sm text-stone-300 italic">"Très professionnel, à l'écoute et super résultat autant pour la coiffure que pour la barbe."</p>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Très professionnel, à l'écoute et super résultat autant pour la coiffure que pour la barbe."</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contacto -->
-  <section id="contact" class="py-16 px-4 max-w-4xl mx-auto">
-    <div class="bg-white rounded-3xl shadow-sm border border-stone-200 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
-      <div>
-        <h2 class="text-2xl font-bold text-stone-900 mb-4">Nous trouver</h2>
-        <div class="space-y-3 text-sm text-stone-600">
-          <p><strong class="text-stone-900">Adresse :</strong> Route de Lossy 8, 1782 Belfaux</p>
-          <p><strong class="text-stone-900">Téléphone :</strong> <a href="tel:+41264760033" class="text-amber-600 font-semibold">026 476 00 33</a></p>
-          <p><strong class="text-stone-900">E-mail :</strong> kaykocoiffure@gmail.com</p>
-          <p><strong class="text-stone-900">Ouverture :</strong> Du lundi au samedi</p>
-        </div>
+  <section id="contact" class="section">
+    <div class="contact-box">
+      <div class="contact-info">
+        <h2 style="font-size: 26px; margin-bottom: 16px;">Nous trouver</h2>
+        <p><strong>Adresse :</strong> Route de Lossy 8, 1782 Belfaux</p>
+        <p><strong>Téléphone :</strong> <a href="tel:+41264760033" style="color: #d97706; font-weight: 700;">026 476 00 33</a></p>
+        <p><strong>E-mail :</strong> kaykocoiffure@gmail.com</p>
+        <p><strong>Ouverture :</strong> Du lundi au samedi</p>
       </div>
-      <div class="bg-stone-100 p-6 rounded-2xl text-center">
-        <p class="text-sm text-stone-700 mb-4 font-medium">Besoin d'un rendez-vous rapide ?</p>
-        <a href="tel:+41264760033" class="block w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold py-3 rounded-xl text-sm transition mb-3">
-          Appeler le salon
-        </a>
-        <a href="https://google.com" target="_blank" class="block w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-3 rounded-xl text-sm transition">
-          Itinéraire Google Maps
-        </a>
+      <div class="action-box">
+        <p style="font-weight: 600; margin-bottom: 16px;">Besoin d'un rendez-vous rapide ?</p>
+        <a href="tel:+41264760033" class="btn-gold">Appeler le salon</a>
+        <a href="https://google.com" target="_blank" class="btn-dark" style="padding: 10px 18px; font-size: 14px;">Itinéraire Google Maps</a>
       </div>
     </div>
   </section>
 
-  <footer class="bg-stone-950 text-stone-400 py-6 px-4 text-center text-xs">
+  <footer>
     <p>© 2026 Kayko Coiffure — Route de Lossy 8, 1782 Belfaux. Tous droits réservés.</p>
   </footer>
 
